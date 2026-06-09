@@ -406,6 +406,9 @@
       box-shadow: var(--shadow);
       padding-left: 6px;
     }
+    .video-thumb:has(video)::after {
+      display: none;
+    }
     .video-body { padding: 22px; }
     .video-meta {
       display: flex;
@@ -839,19 +842,27 @@
         <p class="section-desc">可置入短影音、客戶情境推演、公司介紹影片與常見問題說明影片，提升理解與信任感。</p>
         <div class="video-grid">
           <article class="card video-card">
-            <div class="video-thumb"></div>
+            <div class="video-thumb" style="background:none;">
+              <video controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;" poster="">
+                <source src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663380237148/UavWgdiqkmPMLafn.mp4" type="video/mp4">
+              </video>
+            </div>
             <div class="video-body" style="text-align:left;">
               <h3>資金周轉卡關，先看哪種方式較適合</h3>
-              <p>適合導入 Reels / Shorts / TikTok 短影音，快速說明常見需求情境。</p>
-              <div class="video-meta"><span>短影音導流</span><span>60 秒解說</span><span>可嵌入平台影片</span></div>
+              <p>AI 數位主播為您解說四種常見資金規劃方向，幫您快速找到適合的方案。</p>
+              <div class="video-meta"><span>AI 主播解說</span><span>65 秒</span><span>簡報式呈現</span></div>
             </div>
           </article>
           <article class="card video-card">
-            <div class="video-thumb"></div>
+            <div class="video-thumb" style="background:none;">
+              <video controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;" poster="">
+                <source src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663380237148/qoFFzPKUgjoXnZEl.mp4" type="video/mp4">
+              </video>
+            </div>
             <div class="video-body" style="text-align:left;">
               <h3>房屋融資申辦前，你該先準備什麼</h3>
-              <p>用圖像化方式降低理解門檻，增加訪客停留與諮詢意願。</p>
-              <div class="video-meta"><span>教育型內容</span><span>申辦流程說明</span><span>提升轉換率</span></div>
+              <p>AI 顧問為您整理房屋融資前的四大準備重點，縮短申辦時間。</p>
+              <div class="video-meta"><span>AI 主播解說</span><span>52 秒</span><span>教育型內容</span></div>
             </div>
           </article>
           <article class="card video-card">
