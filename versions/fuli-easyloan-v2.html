@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>富利輕鬆貸｜快速試算・專人協助・安心申貸</title>
+<meta name="description" content="富利輕鬆貸提供專業貸款評估、線上快速試算、專人協助申辦,流程透明、條件清楚,讓資金需求更安心。" />
+<meta name="theme-color" content="#c97f54" />
+<style>
+:root{
+  --bg:#fff8f2;
+  --bg-soft:#fff3e8;
+  --card:rgba(255,255,255,.72);
+  --white:#ffffff;
+  --text:#2f2a26;
+  --text-light:#6e6258;
+  --primary:#e8a87c;
+  --primary-dark:#c97f54;
+  --primary-soft:#f7d7bf;
+  --accent:#8d6748;
+  --line:rgba(201,127,84,.18);
+  --shadow:0 18px 60px rgba(161,111,77,.16);
+  --radius-xl:28px;
+  --radius-lg:20px;
+  --max:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at top left,#ffe9d6 0%,transparent 32%),
+    radial-gradient(circle at top right,#fff1e5 0%,transparent 30%),
+    linear-gradient(180deg,#fffaf6 0%,#fff6ef 100%);
+  line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+.container{width:min(92%,var(--max));margin:auto}
+.section{padding:88px 0}
+.section-title{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:0 0 14px;letter-spacing:.02em}
+.section-subtitle{font-size:16px;color:var(--text-light);max-width:760px;margin:0 auto}
+.nav-wrap{position:sticky;top:0;z-index:1000;backdrop-filter:blur(14px);background:rgba(255,248,242,.72);border-bottom:1px solid rgba(201,127,84,.10)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.03em;font-size:20px}
+.brand-badge{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--primary),#f6c9a8);display:grid;place-items:center;color:#fff;box-shadow:var(--shadow);font-weight:900}
+.nav-links{display:flex;align-items:center;gap:24px;color:var(--text-light);font-size:15px}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;box-shadow:0 10px 30px rgba(201,127,84,.28)}
+.hero{padding:56px 0 40px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.hero-copy h1{font-size:clamp(36px,5vw,66px);line-height:1.06;margin:0 0 18px;letter-spacing:.01em}
+.hero-copy p{font-size:18px;color:var(--text-light);max-width:640px;margin:0 0 28px}
+.highlight{background:linear-gradient(135deg,#f1b58a,#c97f54);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:none;cursor:pointer;padding:14px 22px;border-radius:999px;font-size:15px;font-weight:800;transition:.25s ease}
+.btn-primary{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;box-shadow:0 12px 30px rgba(201,127,84,.28)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-secondary{background:rgba(255,255,255,.7);color:var(--accent);border:1px solid rgba(201,127,84,.18);backdrop-filter:blur(10px)}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.65);border:1px solid rgba(201,127,84,.14);color:var(--accent);font-size:14px;font-weight:700}
+.hero-card{background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.68));border:1px solid rgba(201,127,84,.16);border-radius:32px;padding:28px;box-shadow:var(--shadow);backdrop-filter:blur(18px);position:relative;overflow:hidden}
+.hero-card::before{content:"";position:absolute;inset:auto -40px -40px auto;width:180px;height:180px;background:radial-gradient(circle,rgba(232,168,124,.24),transparent 70%);border-radius:50%}
+.mini-title{font-size:14px;color:var(--primary-dark);font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.rate-box{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.stat{background:rgba(255,255,255,.74);border:1px solid rgba(201,127,84,.12);border-radius:18px;padding:16px}
+.stat .value{font-size:28px;font-weight:900;color:var(--primary-dark);line-height:1.1}
+.stat .label{font-size:13px;color:var(--text-light);margin-top:6px}
+.check-list{display:grid;gap:12px;margin-top:18px}
+.check{display:flex;gap:10px;align-items:flex-start;color:var(--text-light);font-size:15px}
+.check i{width:22px;height:22px;display:grid;place-items:center;border-radius:999px;background:rgba(232,168,124,.18);color:var(--primary-dark);font-style:normal;font-size:13px;flex-shrink:0;margin-top:2px}
+.trust{padding:18px 0 8px}
+.trust-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.trust-card{background:rgba(255,255,255,.62);border:1px solid rgba(201,127,84,.12);border-radius:20px;padding:20px;text-align:center;box-shadow:0 10px 30px rgba(176,132,96,.08)}
+.trust-num{font-size:30px;font-weight:900;color:var(--primary-dark);line-height:1.1;margin-bottom:8px}
+.trust-text{color:var(--text-light);font-size:14px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px}
+.card{background:var(--card);border:1px solid rgba(201,127,84,.12);border-radius:24px;padding:26px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.icon{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;margin-bottom:16px;background:linear-gradient(135deg,rgba(232,168,124,.22),rgba(201,127,84,.12));color:var(--primary-dark);font-size:24px;font-weight:900}
+.card h3{margin:0 0 10px;font-size:22px}
+.card p{margin:0;color:var(--text-light);font-size:15px}
+.compare-wrap{margin-top:36px;overflow-x:auto;border-radius:24px;background:rgba(255,255,255,.72);border:1px solid rgba(201,127,84,.14);box-shadow:var(--shadow)}
+table.compare{width:100%;border-collapse:collapse;min-width:640px}
+table.compare th,table.compare td{padding:16px 18px;text-align:center;font-size:15px;border-bottom:1px solid rgba(201,127,84,.12)}
+table.compare th{background:linear-gradient(135deg,rgba(232,168,124,.18),rgba(247,215,191,.5));color:var(--accent);font-weight:800}
+table.compare td:first-child,table.compare th:first-child{text-align:left;color:var(--text);font-weight:700}
+table.compare tr:last-child td{border-bottom:none}
+.calc-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;margin-top:42px}
+.panel{background:rgba(255,255,255,.72);border:1px solid rgba(201,127,84,.14);border-radius:28px;padding:28px;box-shadow:var(--shadow)}
+.form-group{margin-bottom:18px}
+.label{display:block;margin-bottom:8px;font-weight:700;font-size:14px;color:var(--accent)}
+input,select,textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(201,127,84,.18);background:rgba(255,255,255,.85);color:var(--text);font-size:15px;outline:none;transition:.2s ease;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(232,168,124,.12)}
+.range-value{margin-top:8px;color:var(--primary-dark);font-weight:800;font-size:14px}
+input[type="range"]{padding:0;accent-color:var(--primary-dark);background:transparent;box-shadow:none}
+.result-box{display:grid;gap:16px}
+.result-main{background:linear-gradient(135deg,#fff5eb,#fffdfb);border:1px solid rgba(201,127,84,.14);border-radius:24px;padding:24px}
+.result-main .title{font-size:14px;color:var(--text-light);margin-bottom:6px}
+.result-main .big{font-size:42px;font-weight:900;color:var(--primary-dark);line-height:1.1}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.result-item{background:rgba(255,255,255,.72);border:1px solid rgba(201,127,84,.12);border-radius:18px;padding:18px}
+.result-item .small{font-size:13px;color:var(--text-light);margin-bottom:8px}
+.result-item .num{font-size:24px;font-weight:900;color:var(--accent);line-height:1.1}
+.note{font-size:13px;color:var(--text-light)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.step{position:relative;background:rgba(255,255,255,.68);border:1px solid rgba(201,127,84,.12);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.step-no{width:42px;height:42px;border-radius:999px;display:grid;place-items:center;background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;font-weight:900;margin-bottom:14px}
+.step h4{margin:0 0 10px;font-size:20px}
+.step p{margin:0;color:var(--text-light);font-size:15px}
+.lead-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:24px;align-items:start;margin-top:42px}
+.lead-side ul{padding-left:18px;color:var(--text-light)}
+.lead-side li{margin-bottom:10px}
+.lead-form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.submit-status{margin-top:14px;font-size:14px;font-weight:700;min-height:20px}
+.success{color:#2f8f57}
+.error{color:#c44747}
+.privacy-row label{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.6;color:var(--text-light)}
+.privacy-row input{width:auto;margin-top:4px}
+.legal-box{font-size:13px;color:var(--text-light);padding:12px 14px;background:rgba(255,243,232,.8);border:1px dashed rgba(201,127,84,.2);border-radius:12px;margin-top:14px}
+.faq-list{display:grid;gap:16px;margin-top:40px;text-align:left}
+.faq-item{background:rgba(255,255,255,.72);border:1px solid rgba(201,127,84,.12);border-radius:20px;overflow:hidden;box-shadow:0 10px 26px rgba(176,132,96,.08)}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:20px 22px;font-size:17px;font-weight:800;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-family:inherit}
+.faq-a{display:none;padding:0 22px 20px;color:var(--text-light);font-size:15px}
+.faq-item.active .faq-a{display:block}
+.cta-box{background:linear-gradient(135deg,rgba(201,127,84,.92),rgba(232,168,124,.88));border-radius:32px;padding:42px;color:#fff;text-align:center;box-shadow:0 20px 50px rgba(201,127,84,.26)}
+.cta-box h2{margin:0 0 12px;font-size:clamp(28px,4vw,42px);line-height:1.15}
+.cta-box p{margin:0 auto 22px;max-width:720px;color:rgba(255,255,255,.92)}
+.cta-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+.btn-white{background:#fff;color:var(--primary-dark)}
+.btn-glass{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff}
+footer{padding:34px 0 100px;color:var(--text-light)}
+.footer-grid{display:grid;grid-template-columns:1.3fr .8fr .9fr;gap:24px;padding-top:24px;border-top:1px solid rgba(201,127,84,.12)}
+.footer-brand{font-size:22px;font-weight:900;color:var(--text);margin-bottom:10px}
+.footer-company{font-size:15px;color:var(--text);font-weight:700;margin-top:14px}
+.footer-address{font-size:14px;color:var(--text-light);margin-top:4px}
+.footer-title{font-size:15px;font-weight:800;color:var(--accent);margin-bottom:12px}
+.footer-col a{display:block;margin-bottom:10px}
+.copyright{margin-top:24px;font-size:13px;color:#8f8175;padding-top:14px;border-top:1px dashed rgba(201,127,84,.16)}
+.disclaimer{margin-top:14px;font-size:12px;color:#9a8b7d;line-height:1.8}
+.floating-cta{position:fixed;right:18px;bottom:18px;z-index:999;display:flex;flex-direction:column;gap:10px}
+.floating-cta a{display:inline-flex;align-items:center;justify-content:center;padding:14px 18px;border-radius:999px;font-weight:800;box-shadow:0 12px 28px rgba(0,0,0,.12)}
+.floating-cta .call{background:#fff;color:var(--primary-dark);border:1px solid rgba(201,127,84,.18)}
+.floating-cta .apply{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff}
+@media (max-width:1024px){
+  .hero-grid,.calc-wrap,.lead-grid,.footer-grid{grid-template-columns:1fr}
+  .feature-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .trust-row{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .nav-links{display:none}
+  .feature-grid,.steps,.trust-row,.lead-form .row,.result-grid{grid-template-columns:1fr}
+  .hero{padding-top:28px}
+  .section{padding:64px 0}
+  .hero-card,.panel,.card,.step,.cta-box{border-radius:24px}
+  .floating-cta{left:14px;right:14px;bottom:14px}
+  .floating-cta a{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="nav-wrap">
+  <div class="container nav">
+    <a href="#top" class="brand"><span class="brand-badge">富</span><span>富利輕鬆貸</span></a>
+    <div class="nav-links">
+      <a href="#features">服務特色</a>
+      <a href="#compare">方案比較</a>
+      <a href="#calculator">線上試算</a>
+      <a href="#process">申請流程</a>
+      <a href="#apply">立即申請</a>
+      <a href="#faq">常見問題</a>
+    </div>
+    <a class="nav-cta" href="#apply">立即諮詢</a>
+  </div>
+</div>
+
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="mini-title">專業評估｜快速回覆｜安心申辦</div>
+      <h1>資金需求不用等<br><span class="highlight">富利輕鬆貸</span> 讓貸款更簡單</h1>
+      <p>線上快速試算、貸款條件評估與專人協助服務,讓你在最短時間掌握適合方案,從申請到核貸,每一步都清楚、安心。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#calculator">立即試算</a>
+        <a class="btn btn-secondary" href="#apply">預約專人評估</a>
+      </div>
+      <div class="hero-tags">
+        <span class="tag">快速評估</span>
+        <span class="tag">專人協助</span>
+        <span class="tag">流程透明</span>
+        <span class="tag">線上申請</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="mini-title">貸款服務亮點</div>
+      <h3 style="margin:0 0 8px;font-size:28px;">打造更有效率的資金規劃體驗</h3>
+      <p style="margin:0;color:var(--text-light);">針對個人資金需求、短期周轉與財務整合,提供彈性評估與清楚試算。</p>
+      <div class="rate-box">
+        <div class="stat"><div class="value">10 分鐘內</div><div class="label">初步需求諮詢回覆</div></div>
+        <div class="stat"><div class="value">線上試算</div><div class="label">快速掌握月付與期數</div></div>
+      </div>
+      <div class="check-list">
+        <div class="check"><i>✓</i><span>專人說明申請流程與所需文件</span></div>
+        <div class="check"><i>✓</i><span>依條件評估適合方案,避免盲目送件</span></div>
+        <div class="check"><i>✓</i><span>用更有效率的方式處理你的資金需求</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="container">
+    <div class="trust-row">
+      <div class="trust-card"><div class="trust-num">即時</div><div class="trust-text">快速試算體驗</div></div>
+      <div class="trust-card"><div class="trust-num">透明</div><div class="trust-text">條件與流程清楚說明</div></div>
+      <div class="trust-card"><div class="trust-num">彈性</div><div class="trust-text">依需求評估方案方向</div></div>
+      <div class="trust-card"><div class="trust-num">專人</div><div class="trust-text">一對一協助申辦</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container" style="text-align:center;">
+    <h2 class="section-title">專業評估 × 科技化流程 × 安心申辦</h2>
+    <p class="section-subtitle">不只是提供貸款資訊,透過清楚流程與試算工具,協助你快速理解資金規劃方向。</p>
+    <div class="feature-grid">
+      <div class="card"><div class="icon">01</div><h3>線上快速試算</h3><p>輸入金額、年限與利率,快速估算每月付款金額,先掌握整體負擔再做規劃。</p></div>
+      <div class="card"><div class="icon">02</div><h3>專人條件評估</h3><p>依資金需求與基本條件,提供更貼近實際狀況的申請方向建議。</p></div>
+      <div class="card"><div class="icon">03</div><h3>流程清楚透明</h3><p>從諮詢、資料準備、案件送件到後續追蹤,每階段都有清楚說明。</p></div>
+      <div class="card"><div class="icon">04</div><h3>需求導向規劃</h3><p>不以制式方案套用,根據用途、還款能力與時程做更合適安排。</p></div>
+      <div class="card"><div class="icon">05</div><h3>行動裝置友善</h3><p>手機即可完成試算與填表,任何時間、地點都能快速留下需求。</p></div>
+      <div class="card"><div class="icon">06</div><h3>資料安全保護</h3><p>名單依個資法規範保管,僅用於聯繫與服務評估用途。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="compare" style="padding-top:0;">
+  <div class="container" style="text-align:center;">
+    <h2 class="section-title">方案比較</h2>
+    <p class="section-subtitle">不同需求類型適合不同的資金規劃方向,以下為一般申辦參考。</p>
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead><tr><th>項目</th><th>信用貸款</th><th>房屋二胎</th><th>汽機車貸款</th><th>債務整合</th></tr></thead>
+        <tbody>
+          <tr><td>適合對象</td><td>上班族 / 自由工作者</td><td>有不動產者</td><td>有車主</td><td>多筆貸款持有者</td></tr>
+          <tr><td>需求金額</td><td>10 萬 ~ 300 萬</td><td>30 萬 ~ 1,000 萬</td><td>10 萬 ~ 200 萬</td><td>依現有負債評估</td></tr>
+          <tr><td>申辦時程</td><td>較快</td><td>需估價評估</td><td>較快</td><td>視整合方案而定</td></tr>
+          <tr><td>建議用途</td><td>周轉 / 消費</td><td>資金規劃 / 投資</td><td>周轉 / 修繕</td><td>降低月付壓力</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note" style="margin-top:14px;">※ 表格僅供一般參考,實際條件、利率與額度依個案審核結果為準。</div>
+  </div>
+</section>
+
+<section class="section" id="calculator" style="padding-top:0;">
+  <div class="container">
+    <div style="text-align:center;">
+      <h2 class="section-title">線上貸款試算</h2>
+      <p class="section-subtitle">先試算、再規劃。輸入預估條件,快速查看每月應付金額與總還款概況。</p>
+    </div>
+    <div class="calc-wrap">
+      <div class="panel">
+        <div class="form-group">
+          <label class="label" for="loanAmount">貸款金額</label>
+          <input type="range" id="loanAmount" min="100000" max="5000000" step="10000" value="800000" />
+          <div class="range-value" id="loanAmountText">NT$ 800,000</div>
+        </div>
+        <div class="form-group">
+          <label class="label" for="loanYears">貸款年限</label>
+          <input type="range" id="loanYears" min="1" max="10" step="1" value="5" />
+          <div class="range-value" id="loanYearsText">5 年</div>
+        </div>
+        <div class="form-group">
+          <label class="label" for="interestRate">年利率(%)</label>
+          <input type="range" id="interestRate" min="1" max="18" step="0.1" value="6.5" />
+          <div class="range-value" id="interestRateText">6.5%</div>
+        </div>
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="calculateLoan()">重新試算</button>
+      </div>
+      <div class="panel">
+        <div class="result-box">
+          <div class="result-main">
+            <div class="title">預估每月應付金額</div>
+            <div class="big" id="monthlyPayment">NT$ 15,653</div>
+          </div>
+          <div class="result-grid">
+            <div class="result-item"><div class="small">貸款總額</div><div class="num" id="resultAmount">NT$ 800,000</div></div>
+            <div class="result-item"><div class="small">總利息</div><div class="num" id="totalInterest">NT$ 139,180</div></div>
+            <div class="result-item"><div class="small">總還款金額</div><div class="num" id="totalPayment">NT$ 939,180</div></div>
+            <div class="result-item"><div class="small">總期數</div><div class="num" id="totalMonths">60 期</div></div>
+          </div>
+          <div class="note">※ 試算結果僅供參考,實際核貸條件、利率與期數依個案審核結果為準。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process" style="padding-top:0;">
+  <div class="container" style="text-align:center;">
+    <h2 class="section-title">申請流程 4 步驟</h2>
+    <p class="section-subtitle">從需求諮詢到後續追蹤,以清楚流程協助你完成資金規劃。</p>
+    <div class="steps">
+      <div class="step"><div class="step-no">1</div><h4>填寫需求</h4><p>留下基本資料與需求方向,讓專員快速了解你的資金狀況。</p></div>
+      <div class="step"><div class="step-no">2</div><h4>專人聯繫</h4><p>由專人進行初步條件了解與申請方向建議,協助合適評估。</p></div>
+      <div class="step"><div class="step-no">3</div><h4>準備資料</h4><p>依需求與申辦方向,說明需要準備的文件與流程重點。</p></div>
+      <div class="step"><div class="step-no">4</div><h4>送件追蹤</h4><p>協助案件進行與後續追蹤,讓整體申辦更有效率。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="apply" style="padding-top:0;">
+  <div class="container">
+    <div style="text-align:center;">
+      <h2 class="section-title">立即預約專人評估</h2>
+      <p class="section-subtitle">填寫基本資料後,將由專員與你聯繫,協助了解需求並提供申請方向建議。</p>
+    </div>
+    <div class="lead-grid">
+      <div class="panel lead-side">
+        <h3 style="margin-top:0;font-size:26px;">讓資金規劃更有方向</h3>
+        <p style="color:var(--text-light);">如果你正在尋找更有效率的資金安排方式,可先留下資料,由專人提供初步說明與評估方向。</p>
+        <ul>
+          <li>免費初步諮詢與需求了解</li>
+          <li>可搭配試算結果進一步討論</li>
+          <li>協助了解申請文件與流程重點</li>
+          <li>資料依個資法規範保管</li>
+        </ul>
+        <div class="legal-box">本網站內容為一般性服務介紹與資訊揭露,不構成保證核貸、投資建議或個別財務建議。實際條件依正式契約與審核結果為準。</div>
+        <div class="legal-box">借款前請審慎評估還款能力,避免過度負債。</div>
+      </div>
+      <div class="panel lead-form">
+        <form id="loanForm" autocomplete="on" novalidate>
+          <div class="row">
+            <div class="form-group"><label class="label" for="name">姓名</label><input type="text" id="name" name="name" placeholder="請輸入姓名" required></div>
+            <div class="form-group"><label class="label" for="phone">手機號碼</label><input type="tel" id="phone" name="phone" placeholder="09 開頭 10 碼" required></div>
+          </div>
+          <div class="row">
+            <div class="form-group"><label class="label" for="email">電子信箱</label><input type="email" id="email" name="email" placeholder="example@email.com"></div>
+            <div class="form-group"><label class="label" for="line">LINE ID</label><input type="text" id="line" name="line" placeholder="方便聯繫可填寫"></div>
+          </div>
+          <div class="row">
+            <div class="form-group">
+              <label class="label" for="job">職業類別</label>
+              <select id="job" name="job">
+                <option value="">請選擇</option>
+                <option>上班族</option>
+                <option>自由工作者</option>
+                <option>自營商</option>
+                <option>公司負責人</option>
+                <option>其他</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="label" for="purpose">資金用途</label>
+              <select id="purpose" name="purpose">
+                <option value="">請選擇</option>
+                <option>資金周轉</option>
+                <option>債務整合</option>
+                <option>創業營運</option>
+                <option>裝修支出</option>
+                <option>其他用途</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label class="label" for="amount">需求金額(NT$)</label><input type="number" id="amount" name="amount" placeholder="例如:500000" min="0"></div>
+          <div class="form-group"><label class="label" for="message">補充說明</label><textarea id="message" name="message" rows="4" placeholder="可簡單描述目前需求與方便聯繫時間"></textarea></div>
+          <div class="form-group privacy-row">
+            <label><input type="checkbox" id="privacy" required><span>我已閱讀並同意個人資料蒐集、處理及利用說明,僅用於本次貸款諮詢服務。</span></label>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">送出申請資料</button>
+          <div id="submitStatus" class="submit-status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" style="padding-top:0;">
+  <div class="container" style="text-align:center;">
+    <h2 class="section-title">常見問題</h2>
+    <p class="section-subtitle">以下整理常見申辦疑問,協助你更快掌握評估方向與申請流程。</p>
+    <div class="faq-list">
+      <div class="faq-item active"><button class="faq-q" type="button"><span>線上試算結果是否等於實際核貸結果?</span><span>＋</span></button><div class="faq-a">不是。線上試算主要提供初步參考,實際結果仍需依申請人條件、資料完整性與最終審核為準。</div></div>
+      <div class="faq-item"><button class="faq-q" type="button"><span>送出表單後多久會有人聯繫?</span><span>＋</span></button><div class="faq-a">一般於上班時段由專員盡快聯繫,實際時間依當日案件量與服務時段安排。</div></div>
+      <div class="faq-item"><button class="faq-q" type="button"><span>需要準備哪些文件?</span><span>＋</span></button><div class="faq-a">依案件類型與個人條件不同,常見需要身分證明、收入證明或其他佐證文件,專員會進一步說明。</div></div>
+      <div class="faq-item"><button class="faq-q" type="button"><span>個人資料如何保管?</span><span>＋</span></button><div class="faq-a">資料依個資法規範保管,僅用於本次貸款諮詢與服務聯繫用途。</div></div>
+      <div class="faq-item"><button class="faq-q" type="button"><span>送件後可以追蹤進度嗎?</span><span>＋</span></button><div class="faq-a">可以,專員會於各階段主動告知最新進度。</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="cta-box">
+      <h2>先試算、再諮詢,讓每一步更有把握</h2>
+      <p>如果你希望更快了解適合自己的資金規劃方向,現在就留下需求,讓專員協助你開始。</p>
+      <div class="cta-actions">
+        <a class="btn btn-white" href="#calculator">立即試算</a>
+        <a class="btn btn-glass" href="#apply">預約專員聯繫</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">富利輕鬆貸</div>
+        <div>提供貸款需求評估、線上試算與專員協助服務,以更有效率的方式協助你理解資金規劃流程。</div>
+        <div class="footer-company">百誠開發企業</div>
+        <div class="footer-address">高雄市三民區九如二路583號</div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-title">快速導覽</div>
+        <a href="#features">服務特色</a>
+        <a href="#compare">方案比較</a>
+        <a href="#calculator">線上試算</a>
+        <a href="#process">申請流程</a>
+        <a href="#faq">常見問題</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-title">聯絡資訊</div>
+        <a href="tel:0900000000">電話:0900-000-000</a>
+        <a href="/cdn-cgi/l/email-protection#4a392f383c23292f0a2f322b273a262f64292527">Email:<span class="__cf_email__" data-cfemail="36455344405f555376534e575b465a531855595b">[email&#160;protected]</span></a>
+        <a href="#">LINE:@easyloan</a>
+        <a href="#">服務時間:週一至週五 09:00 - 18:00</a>
+      </div>
+    </div>
+    <div class="disclaimer">※ 合規聲明:本網站內容為一般性服務介紹與資訊揭露,不構成保證核貸、投資建議或個別財務建議。實際貸款條件、利率、費用、額度與核貸結果,依正式契約條款與審核結果為準。借貸前請務必詳閱契約內容,並審慎評估自身還款能力,避免過度負債。本網站依個人資料保護法規範蒐集、處理及利用個人資料,僅用於本次服務聯繫與評估用途。</div>
+    <div class="copyright">© 2026 富利輕鬆貸｜百誠開發企業 All Rights Reserved.</div>
+  </div>
+</footer>
+
+<div class="floating-cta">
+  <a class="call" href="tel:0900000000">立即來電</a>
+  <a class="apply" href="#apply">立即申請</a>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const loanAmount=document.getElementById("loanAmount");
+const loanYears=document.getElementById("loanYears");
+const interestRate=document.getElementById("interestRate");
+const loanAmountText=document.getElementById("loanAmountText");
+const loanYearsText=document.getElementById("loanYearsText");
+const interestRateText=document.getElementById("interestRateText");
+function formatCurrency(n){return "NT$ "+Math.round(n).toLocaleString("zh-TW");}
+function calculateLoan(){
+  const p=Number(loanAmount.value);
+  const y=Number(loanYears.value);
+  const r=Number(interestRate.value);
+  const m=y*12;
+  const mr=r/100/12;
+  const monthly=mr===0?p/m:p*mr/(1-Math.pow(1+mr,-m));
+  const total=monthly*m;
+  const interest=total-p;
+  loanAmountText.textContent=formatCurrency(p);
+  loanYearsText.textContent=y+" 年";
+  interestRateText.textContent=r+"%";
+  document.getElementById("monthlyPayment").textContent=formatCurrency(monthly);
+  document.getElementById("resultAmount").textContent=formatCurrency(p);
+  document.getElementById("totalInterest").textContent=formatCurrency(interest);
+  document.getElementById("totalPayment").textContent=formatCurrency(total);
+  document.getElementById("totalMonths").textContent=m+" 期";
+}
+[loanAmount,loanYears,interestRate].forEach(el=>el.addEventListener("input",calculateLoan));
+calculateLoan();
+document.querySelectorAll(".faq-q").forEach(btn=>{
+  btn.addEventListener("click",()=>btn.parentElement.classList.toggle("active"));
+});
+const form=document.getElementById("loanForm");
+const statusBox=document.getElementById("submitStatus");
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  const name=document.getElementById("name").value.trim();
+  const phone=document.getElementById("phone").value.trim().replace(/\D/g,"");
+  const privacy=document.getElementById("privacy").checked;
+  if(!name){statusBox.textContent="請填寫姓名";statusBox.className="submit-status error";return;}
+  if(!/^09\d{8}$/.test(phone)){statusBox.textContent="請填寫正確手機號碼(09 開頭 10 碼)";statusBox.className="submit-status error";return;}
+  if(!privacy){statusBox.textContent="請勾選個資同意";statusBox.className="submit-status error";return;}
+  statusBox.textContent="資料已送出,專員將盡快與你聯繫。";
+  statusBox.className="submit-status success";
+  form.reset();
+});
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

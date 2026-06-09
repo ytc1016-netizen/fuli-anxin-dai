@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>富利輕鬆貸 FuLi EasyLoan</title>
+  <meta name="description" content="富利輕鬆貸 FuLi EasyLoan 提供不動產貸款、信用貸款、汽機車貸款、企業貸款等多元資金規劃服務，結合 AI 線上客服與真人顧問，讓諮詢更快速、更清楚。" />
+  <style>
+    :root {
+      --primary: #2f6bff;
+      --primary-dark: #1f4fd1;
+      --secondary: #1fc8a5;
+      --text: #22324a;
+      --muted: #5f7088;
+      --bg: #f4f8ff;
+      --warm: #fff8f1;
+      --white: #ffffff;
+      --line: #dbe6f5;
+      --success: #0ea56a;
+      --shadow: 0 16px 40px rgba(47, 107, 255, 0.12);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #f7faff 0%, #eef5ff 100%);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+    .section { padding: 84px 0; }
+    .section-title {
+      font-size: clamp(28px, 3.6vw, 44px);
+      line-height: 1.2;
+      margin: 0 0 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-desc {
+      margin: 0 auto 28px;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .center { text-align: center; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      background: rgba(47, 107, 255, 0.08);
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 16px;
+      transition: .25s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #5b8cff);
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(47, 107, 255, 0.28);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-secondary {
+      background: var(--white);
+      color: var(--primary);
+      border: 1px solid rgba(47, 107, 255, 0.18);
+    }
+    .btn-line {
+      background: linear-gradient(135deg, #25d366, #11b75c);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(37, 211, 102, 0.22);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(244, 248, 255, 0.84);
+      border-bottom: 1px solid rgba(219, 230, 245, 0.9);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 900;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 22px;
+      box-shadow: var(--shadow);
+    }
+    .brand-text strong { display: block; font-size: 18px; }
+    .brand-text span { display: block; font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: .08em; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 72px 0 54px;
+    }
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(10px);
+      z-index: -1;
+    }
+    .hero::before {
+      width: 340px; height: 340px;
+      background: rgba(47, 107, 255, 0.12);
+      top: -80px; right: -80px;
+    }
+    .hero::after {
+      width: 280px; height: 280px;
+      background: rgba(31, 200, 165, 0.12);
+      bottom: 20px; left: -80px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(36px, 5vw, 62px);
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+    .hero p {
+      margin: 0 0 24px;
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0 28px;
+    }
+    .hero-points span {
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(219, 230, 245, 0.9);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.86);
+      border: 1px solid rgba(219, 230, 245, 0.9);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.78));
+      backdrop-filter: blur(16px);
+    }
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .mini-stat {
+      padding: 16px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+    .mini-stat strong { display: block; font-size: 22px; margin-bottom: 6px; color: var(--primary); }
+    .mini-stat span { color: var(--muted); font-size: 14px; }
+
+    .trust-grid,
+    .service-grid,
+    .case-grid,
+    .video-grid,
+    .feature-grid,
+    .faq-grid,
+    .footer-grid {
+      display: grid;
+      gap: 20px;
+    }
+    .trust-grid { grid-template-columns: repeat(4, 1fr); }
+    .service-grid { grid-template-columns: repeat(4, 1fr); }
+    .case-grid { grid-template-columns: repeat(2, 1fr); }
+    .video-grid { grid-template-columns: repeat(2, 1fr); }
+    .feature-grid { grid-template-columns: repeat(3, 1fr); }
+    .faq-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1.2fr .8fr .8fr; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(34, 50, 74, 0.05);
+    }
+    .card h3, .card h4 { margin: 0 0 10px; }
+    .card p { margin: 0; color: var(--muted); }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(47,107,255,.12), rgba(31,200,165,.14));
+      color: var(--primary);
+      font-weight: 900;
+      margin-bottom: 18px;
+      font-size: 22px;
+    }
+
+    .calculator-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field label { font-size: 14px; color: var(--text); font-weight: 700; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 14px;
+      font-size: 15px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: .2s ease;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(47,107,255,.08); }
+    .field.full { grid-column: 1 / -1; }
+    .result-panel {
+      background: linear-gradient(180deg, #fff, #f7fbff);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+    }
+    .result-number {
+      font-size: clamp(28px, 4vw, 46px);
+      color: var(--primary);
+      font-weight: 900;
+      line-height: 1;
+      margin-top: 8px;
+    }
+    .result-list {
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+    .result-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--line);
+      color: var(--muted);
+    }
+    .result-list strong { color: var(--text); }
+    .note {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 14px;
+      background: rgba(47, 107, 255, 0.05);
+      border-radius: 14px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .step {
+      position: relative;
+      padding: 24px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+    }
+    .step-num {
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .case-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .case-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -40px auto;
+      width: 140px; height: 140px;
+      background: radial-gradient(circle, rgba(47,107,255,.08) 0%, rgba(47,107,255,0) 72%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .tag {
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(31, 200, 165, 0.12);
+      color: #09886f;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .video-card {
+      padding: 0;
+      overflow: hidden;
+    }
+    .video-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #dbe8ff, #f2f8ff 55%, #dbfbf4);
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      font-size: 58px;
+      font-weight: 900;
+    }
+    .video-thumb::after {
+      content: "▶";
+      width: 88px;
+      height: 88px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: rgba(255,255,255,.88);
+      box-shadow: var(--shadow);
+      padding-left: 6px;
+    }
+    .video-body { padding: 22px; }
+    .video-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .ai-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .chat-demo {
+      background: linear-gradient(180deg, #ffffff, #f6fbff);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .chat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+    .bubble {
+      max-width: 88%;
+      padding: 14px 16px;
+      border-radius: 18px;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+    .bubble.bot { background: #eff5ff; color: var(--text); }
+    .bubble.user { background: linear-gradient(135deg, var(--primary), #5b8cff); color: #fff; margin-left: auto; }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .contact-info ul, .footer-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+      color: var(--muted);
+    }
+
+    details {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+    details + details { margin-top: 14px; }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      font-weight: 800;
+      position: relative;
+      padding-right: 28px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      position: absolute;
+      right: 0;
+      top: 0;
+      color: var(--primary);
+      font-size: 22px;
+      line-height: 1;
+    }
+    details[open] summary::after { content: "–"; }
+    details p { color: var(--muted); margin: 12px 0 0; }
+
+    footer {
+      background: linear-gradient(180deg, #edf4ff, #e8f0fd);
+      border-top: 1px solid var(--line);
+      padding: 54px 0 28px;
+    }
+    .copyright {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(34, 50, 74, 0.08);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .floating-actions {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 60;
+    }
+    .floating-actions a {
+      padding: 14px 16px;
+      border-radius: 999px;
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 12px 24px rgba(34,50,74,.18);
+      font-size: 14px;
+    }
+    .floating-actions a:nth-child(1) { background: linear-gradient(135deg, #25d366, #18b35b); }
+    .floating-actions a:nth-child(2) { background: linear-gradient(135deg, var(--primary), #5b8cff); }
+    .floating-actions a:nth-child(3) { background: linear-gradient(135deg, var(--secondary), #3cdcb9); }
+
+    .site-note {
+      margin-top: 16px;
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .calculator-wrap,
+      .ai-box,
+      .contact-wrap,
+      .footer-grid,
+      .faq-grid { grid-template-columns: 1fr; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 720px) {
+      .section { padding: 64px 0; }
+      .hero { padding-top: 34px; }
+      .trust-grid,
+      .service-grid,
+      .case-grid,
+      .video-grid,
+      .feature-grid,
+      .steps,
+      .mini-stats,
+      .form-grid { grid-template-columns: 1fr; }
+      .nav-actions .btn-secondary { display: none; }
+      .brand-text strong { font-size: 16px; }
+      .brand-text span { font-size: 11px; }
+      .btn { width: 100%; }
+      .btns { width: 100%; }
+      .floating-actions { left: 12px; right: 12px; bottom: 12px; }
+      .floating-actions a { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <div class="brand-mark">富</div>
+        <div class="brand-text">
+          <strong>富利輕鬆貸</strong>
+          <span>FULI EASYLOAN</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">服務項目</a>
+        <a href="#calculator">線上試算</a>
+        <a href="#process">申辦流程</a>
+        <a href="#cases">成功案例</a>
+        <a href="#videos">影音專區</a>
+        <a href="#contact">聯絡我們</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="#ai-service">AI 線上客服</a>
+        <a class="btn btn-primary" href="#calculator">立即試算</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">科技感服務體驗 × 溫暖專人協助</div>
+          <h1>富利輕鬆貸<br>FuLi EasyLoan</h1>
+          <p>
+            資金需求不必慌，讓融資流程更簡單、更安心。提供不動產貸款、信用貸款、汽機車貸款、企業貸款等多元方案，結合 AI 線上代理與真人顧問服務，協助你快速了解適合的資金規劃方向。
+          </p>
+          <div class="hero-points">
+            <span>流程清楚</span>
+            <span>回覆快速</span>
+            <span>多元方案</span>
+            <span>AI 初步分流</span>
+            <span>真人接力服務</span>
+          </div>
+          <div class="btns">
+            <a href="#calculator" class="btn btn-primary">立即線上試算</a>
+            <a href="#contact" class="btn btn-secondary">立即諮詢專人</a>
+            <a href="#contact" class="btn btn-line">加入 LINE 快速詢問</a>
+          </div>
+          <div class="site-note">網站名稱建議正式使用：<strong>富利輕鬆貸 FuLi EasyLoan</strong></div>
+        </div>
+
+        <div class="hero-card glass">
+          <h3 style="margin:0 0 8px; font-size: 24px;">快速掌握資金規劃方向</h3>
+          <p style="margin:0; color:var(--muted);">從需求評估、額度試算到專人聯繫，讓每一步更清楚。</p>
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <strong>4 大類</strong>
+              <span>貸款服務項目</span>
+            </div>
+            <div class="mini-stat">
+              <strong>AI + 真人</strong>
+              <span>雙軌諮詢流程</span>
+            </div>
+            <div class="mini-stat">
+              <strong>1 頁了解</strong>
+              <span>資訊集中快速閱讀</span>
+            </div>
+            <div class="mini-stat">
+              <strong>即時導流</strong>
+              <span>試算 / 表單 / LINE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container center">
+        <div class="badge">品牌信任</div>
+        <h2 class="section-title">讓每一次資金規劃，都更有方向</h2>
+        <p class="section-desc">
+          我們重視每位客戶的實際需求，以清楚溝通、快速回覆與彈性規劃為服務核心。透過線上初步評估與專人諮詢機制，協助你更有效率了解可行方案，減少來回摸索時間。
+        </p>
+        <div class="trust-grid">
+          <article class="card">
+            <div class="icon">✓</div>
+            <h3>流程透明</h3>
+            <p>每一步都清楚說明，降低資訊落差，讓使用者更安心。</p>
+          </article>
+          <article class="card">
+            <div class="icon">⚡</div>
+            <h3>回覆快速</h3>
+            <p>線上客服與專人顧問接力服務，減少等待時間。</p>
+          </article>
+          <article class="card">
+            <div class="icon">◎</div>
+            <h3>方案多元</h3>
+            <p>依需求評估不同資金方向，協助找到更適合的安排方式。</p>
+          </article>
+          <article class="card">
+            <div class="icon">AI</div>
+            <h3>科技服務</h3>
+            <p>透過 AI 初步分流，提升諮詢效率與前期理解速度。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services" style="background: linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,.78)); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+      <div class="container center">
+        <div class="badge">服務項目</div>
+        <h2 class="section-title">多元貸款項目，依需求提供資金規劃方向</h2>
+        <p class="section-desc">實際方案內容、核准條件、利率與期數，仍需依個人或企業條件評估。</p>
+        <div class="service-grid">
+          <article class="card">
+            <div class="icon">🏠</div>
+            <h3>不動產貸款</h3>
+            <p>以房屋、土地等資產作為規劃基礎，協助評估可行融資方向與額度空間。</p>
+          </article>
+          <article class="card">
+            <div class="icon">💳</div>
+            <h3>信用貸款</h3>
+            <p>適合短中期資金需求、生活周轉、債務整合等情境，快速了解可行方案。</p>
+          </article>
+          <article class="card">
+            <div class="icon">🚗</div>
+            <h3>汽機車貸款</h3>
+            <p>針對汽車、機車相關資產需求提供彈性評估，協助資金運用更靈活。</p>
+          </article>
+          <article class="card">
+            <div class="icon">🏢</div>
+            <h3>企業貸款</h3>
+            <p>適合營運週轉、設備採購、展店資金、短期調度等企業需求。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="center">
+          <div class="badge">線上試算平台</div>
+          <h2 class="section-title">先試算，再決定下一步</h2>
+          <p class="section-desc">透過簡易試算功能，快速了解預估月付方向與期數概念，讓資金規劃更有概念。</p>
+        </div>
+
+        <div class="calculator-wrap">
+          <div class="card">
+            <div class="form-grid">
+              <div class="field">
+                <label for="loanType">貸款類型</label>
+                <select id="loanType">
+                  <option value="不動產貸款">不動產貸款</option>
+                  <option value="信用貸款">信用貸款</option>
+                  <option value="汽機車貸款">汽機車貸款</option>
+                  <option value="企業貸款">企業貸款</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="amount">需求金額（元）</label>
+                <input id="amount" type="number" placeholder="例如 500000" value="500000" />
+              </div>
+              <div class="field">
+                <label for="years">期數（年）</label>
+                <select id="years">
+                  <option value="1">1 年</option>
+                  <option value="3">3 年</option>
+                  <option value="5" selected>5 年</option>
+                  <option value="7">7 年</option>
+                  <option value="10">10 年</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rate">參考年利率（%）</label>
+                <input id="rate" type="number" step="0.1" placeholder="例如 6.5" value="6.5" />
+              </div>
+              <div class="field full">
+                <label for="budget">可接受月付（選填）</label>
+                <input id="budget" type="number" placeholder="例如 15000" />
+              </div>
+            </div>
+            <div class="btns" style="margin-top: 18px;">
+              <button class="btn btn-primary" type="button" onclick="calculateLoan()">立即開始試算</button>
+              <a class="btn btn-secondary" href="#contact">試算後交由專人協助</a>
+            </div>
+          </div>
+
+          <div class="result-panel">
+            <div>
+              <div class="badge" style="margin-bottom: 10px;">試算結果</div>
+              <h3 style="margin:0; font-size: 26px;">預估每月月付</h3>
+              <div id="monthlyPayment" class="result-number">NT$ 9,779</div>
+              <ul class="result-list">
+                <li><span>貸款類型</span><strong id="resultType">不動產貸款</strong></li>
+                <li><span>貸款金額</span><strong id="resultAmount">NT$ 500,000</strong></li>
+                <li><span>分期期數</span><strong id="resultMonths">60 期</strong></li>
+                <li><span>參考年利率</span><strong id="resultRate">6.5%</strong></li>
+              </ul>
+            </div>
+            <div class="note">
+              本試算結果僅供初步參考，實際條件仍須依審核與專人評估為準，不構成正式核准或承諾。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process" style="background: linear-gradient(180deg, rgba(31,200,165,.04), rgba(255,255,255,.72)); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+      <div class="container center">
+        <div class="badge">申辦流程</div>
+        <h2 class="section-title">簡單 4 步驟，快速了解可行方案</h2>
+        <div class="steps">
+          <article class="step">
+            <div class="step-num">1</div>
+            <h3>填寫需求</h3>
+            <p>留下基本需求與聯絡方式，快速建立初步資料。</p>
+          </article>
+          <article class="step">
+            <div class="step-num">2</div>
+            <h3>AI 初步分流</h3>
+            <p>由 AI 線上代理先協助分類需求，提升回覆效率。</p>
+          </article>
+          <article class="step">
+            <div class="step-num">3</div>
+            <h3>真人顧問聯繫</h3>
+            <p>專人進一步了解條件，提供更合適的建議方向。</p>
+          </article>
+          <article class="step">
+            <div class="step-num">4</div>
+            <h3>安排後續申辦</h3>
+            <p>確認方向後，進入文件準備與後續申辦流程。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cases">
+      <div class="container center">
+        <div class="badge">成功案例</div>
+        <h2 class="section-title">真實需求情境，找到更適合的資金安排方式</h2>
+        <div class="case-grid">
+          <article class="card case-card" style="text-align:left;">
+            <div class="tag">案例 01｜房屋資金整合</div>
+            <h3>降低短期壓力，重新整理月付安排</h3>
+            <p>客戶原本面臨多筆資金壓力，希望整合現有支出。經初步評估後，透過較適合的融資規劃方向，協助釐清月付與期數安排。</p>
+          </article>
+          <article class="card case-card" style="text-align:left;">
+            <div class="tag">案例 02｜自營業週轉需求</div>
+            <h3>快速確認方向，節省前期溝通時間</h3>
+            <p>客戶因短期營運週轉需求，希望快速掌握可行方案。透過線上諮詢與專人協助，完成前期需求確認，提高效率。</p>
+          </article>
+          <article class="card case-card" style="text-align:left;">
+            <div class="tag">案例 03｜汽車貸款資金運用</div>
+            <h3>保留資金彈性，應對臨時週轉需求</h3>
+            <p>客戶希望改善臨時週轉壓力，經初步條件盤點後，協助媒合合適方向，讓資金使用更靈活。</p>
+          </article>
+          <article class="card case-card" style="text-align:left;">
+            <div class="tag">案例 04｜企業設備採購</div>
+            <h3>兼顧升級需求與現金流安排</h3>
+            <p>中小企業有設備升級需求，希望兼顧現金流安排。由專人協助評估後續方向，提升整體資金規劃效率。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="videos" style="background: linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,248,241,.78)); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+      <div class="container center">
+        <div class="badge">影音專區</div>
+        <h2 class="section-title">用 1 分鐘看懂不同資金需求情境</h2>
+        <p class="section-desc">可置入短影音、客戶情境推演、公司介紹影片與常見問題說明影片，提升理解與信任感。</p>
+        <div class="video-grid">
+          <article class="card video-card">
+            <div class="video-thumb"></div>
+            <div class="video-body" style="text-align:left;">
+              <h3>資金周轉卡關，先看哪種方式較適合</h3>
+              <p>適合導入 Reels / Shorts / TikTok 短影音，快速說明常見需求情境。</p>
+              <div class="video-meta"><span>短影音導流</span><span>60 秒解說</span><span>可嵌入平台影片</span></div>
+            </div>
+          </article>
+          <article class="card video-card">
+            <div class="video-thumb"></div>
+            <div class="video-body" style="text-align:left;">
+              <h3>房屋融資申辦前，你該先準備什麼</h3>
+              <p>用圖像化方式降低理解門檻，增加訪客停留與諮詢意願。</p>
+              <div class="video-meta"><span>教育型內容</span><span>申辦流程說明</span><span>提升轉換率</span></div>
+            </div>
+          </article>
+          <article class="card video-card">
+            <div class="video-thumb"></div>
+            <div class="video-body" style="text-align:left;">
+              <h3>企業短期週轉，如何提高規劃效率</h3>
+              <p>適合針對企業主、自營業主設計專屬情境腳本與 CTA。</p>
+              <div class="video-meta"><span>B2B 導流</span><span>問題情境拆解</span><span>專人諮詢引導</span></div>
+            </div>
+          </article>
+          <article class="card video-card">
+            <div class="video-thumb"></div>
+            <div class="video-body" style="text-align:left;">
+              <h3>先試算還是先諮詢？1 分鐘快速了解</h3>
+              <p>結合 FAQ 與 AI 客服入口，讓訪客快速找到下一步行動。</p>
+              <div class="video-meta"><span>FAQ 影音化</span><span>高互動導流</span><span>轉換型內容</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container feature-grid">
+        <article class="card">
+          <div class="icon">🎬</div>
+          <h3>公司影音介紹</h3>
+          <p>透過品牌介紹影片、服務流程說明與常見問題整理，提升網站信任感與資訊透明度。</p>
+        </article>
+        <article class="card">
+          <div class="icon">📱</div>
+          <h3>手機版優先設計</h3>
+          <p>首頁 CTA、浮動按鈕與表單區皆針對手機版操作優化，適合廣告導流與社群流量承接。</p>
+        </article>
+        <article class="card">
+          <div class="icon">🧩</div>
+          <h3>可擴充模組化</h3>
+          <p>後續可延伸串接 LINE、CRM、GA4、Meta Pixel、表單通知與 AI 對話系統。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="ai-service" style="background: linear-gradient(180deg, rgba(47,107,255,.05), rgba(255,255,255,.74)); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+      <div class="container ai-box">
+        <div>
+          <div class="badge">AI 線上客服 / 真人服務</div>
+          <h2 class="section-title">AI 先協助，真人再接手，回覆更有效率</h2>
+          <p class="section-desc" style="margin-left:0;">
+            如果你還不確定適合哪一種貸款方案，可先透過 AI 線上客服進行初步需求整理；當需要更進一步說明時，再由真人顧問接手服務，提供更完整的協助。
+          </p>
+          <div class="feature-grid" style="grid-template-columns: repeat(2,1fr); margin-top: 10px;">
+            <article class="card"><h4>24 小時初步互動</h4><p>先收斂需求、減少等待。</p></article>
+            <article class="card"><h4>快速分類需求</h4><p>提高專人接手效率。</p></article>
+            <article class="card"><h4>轉接真人顧問</h4><p>需要深入說明時即刻協助。</p></article>
+            <article class="card"><h4>可導入 LINE</h4><p>承接社群與廣告流量。</p></article>
+          </div>
+          <div class="btns" style="margin-top: 20px;">
+            <a class="btn btn-primary" href="#contact">開始 AI 諮詢</a>
+            <a class="btn btn-secondary" href="#contact">轉接真人客服</a>
+            <a class="btn btn-line" href="#contact">加入 LINE</a>
+          </div>
+        </div>
+        <div class="chat-demo">
+          <div class="chat-head">
+            <span>AI 線上代理示意</span>
+            <span style="color: var(--secondary);">● Online</span>
+          </div>
+          <div class="bubble bot">您好，歡迎來到 富利輕鬆貸 FuLi EasyLoan。想先了解哪一類資金需求呢？</div>
+          <div class="bubble user">我想先看信用貸款，大概 30 萬左右。</div>
+          <div class="bubble bot">收到，您比較在意的是額度、月付壓力，還是申辦速度呢？我可以先幫您整理方向，再轉真人顧問協助。</div>
+          <div class="bubble user">先幫我試算每月大概多少。</div>
+          <div class="bubble bot">沒問題，您可以直接使用網站試算工具，或留下聯絡方式由專人進一步協助。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-wrap">
+        <div class="card contact-info">
+          <div class="badge">聯絡我們</div>
+          <h2 class="section-title" style="font-size: clamp(28px, 3vw, 38px);">留下需求，專人盡快與你聯繫</h2>
+          <p class="section-desc" style="margin-left:0; margin-bottom: 18px;">可將這裡串接正式表單、LINE 官方帳號、電話撥號與 CRM 名單系統。</p>
+          <ul>
+            <li>• 服務名稱：富利輕鬆貸 FuLi EasyLoan</li>
+            <li>• 建議網站標題：富利輕鬆貸｜AI 資金規劃與貸款諮詢平台</li>
+            <li>• 建議網域方向：fulieasyloan.com / fuli-loan.com</li>
+            <li>• 建議串接：LINE、GA4、Meta Pixel、Email 通知、客服系統</li>
+          </ul>
+          <div class="note" style="margin-top: 18px;">
+            您所填寫之資料僅作為本次諮詢與服務聯繫使用，我們將依相關規範妥善處理您的個人資料。
+          </div>
+        </div>
+
+        <form class="card">
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">姓名</label>
+              <input id="name" type="text" placeholder="請輸入姓名" />
+            </div>
+            <div class="field">
+              <label for="phone">聯絡電話</label>
+              <input id="phone" type="tel" placeholder="請輸入電話" />
+            </div>
+            <div class="field">
+              <label for="lineid">LINE ID</label>
+              <input id="lineid" type="text" placeholder="請輸入 LINE ID" />
+            </div>
+            <div class="field">
+              <label for="needType">貸款需求類型</label>
+              <select id="needType">
+                <option>不動產貸款</option>
+                <option>信用貸款</option>
+                <option>汽機車貸款</option>
+                <option>企業貸款</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="estimate">預估金額</label>
+              <input id="estimate" type="text" placeholder="例如 30 萬 / 100 萬" />
+            </div>
+            <div class="field">
+              <label for="time">可聯繫時段</label>
+              <select id="time">
+                <option>上午 09:00 - 12:00</option>
+                <option>下午 13:00 - 18:00</option>
+                <option>晚上 18:00 - 21:00</option>
+                <option>皆可</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="message">備註說明</label>
+              <textarea id="message" rows="5" placeholder="請簡述您的需求，例如：想先了解房屋融資、希望先試算月付、企業週轉需求等"></textarea>
+            </div>
+          </div>
+          <div class="btns" style="margin-top: 18px;">
+            <button class="btn btn-primary" type="button" onclick="alert('此版本為前端版型示意，可再串接正式表單送出功能。')">送出資料，安排專人聯繫</button>
+            <a class="btn btn-secondary" href="#top">返回頁首</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" style="background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(244,248,255,.95)); border-top:1px solid var(--line);">
+      <div class="container center">
+        <div class="badge">常見問題 FAQ</div>
+        <h2 class="section-title">常見問題</h2>
+        <div class="faq-grid" style="text-align:left;">
+          <div>
+            <details open>
+              <summary>我適合哪一種貸款方案？</summary>
+              <p>可先透過線上試算或 AI 客服進行初步了解，再由專人依條件進一步說明。</p>
+            </details>
+            <details>
+              <summary>線上試算是否等於正式核准？</summary>
+              <p>不是。試算結果僅供初步參考，實際仍須依條件審核與專人評估。</p>
+            </details>
+            <details>
+              <summary>一開始需要準備很多資料嗎？</summary>
+              <p>初步了解階段通常只需基本需求資訊，後續再依申辦方向補充所需文件。</p>
+            </details>
+          </div>
+          <div>
+            <details>
+              <summary>可以直接用 LINE 聯繫嗎？</summary>
+              <p>可以，網站可串接 LINE 官方帳號，讓使用者快速轉入真人服務。</p>
+            </details>
+            <details>
+              <summary>企業也可以諮詢嗎？</summary>
+              <p>可以，企業週轉、設備採購、營運資金等需求皆可先進行初步評估。</p>
+            </details>
+            <details>
+              <summary>這個網站後續可以再擴充嗎？</summary>
+              <p>可以，能擴充成多頁官網、案例中心、影片專區、表單後台與 AI 客服串接。</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom: 16px;">
+            <div class="brand-mark">富</div>
+            <div class="brand-text">
+              <strong>富利輕鬆貸</strong>
+              <span>FULI EASYLOAN</span>
+            </div>
+          </div>
+          <p style="color: var(--muted); margin:0; max-width: 560px;">
+            提供多元融資規劃資訊與諮詢服務，協助客戶更有效率了解資金安排方向。
+          </p>
+        </div>
+        <div>
+          <h4 style="margin-top:0;">網站導覽</h4>
+          <ul class="footer-list">
+            <li><a href="#services">服務項目</a></li>
+            <li><a href="#calculator">線上試算</a></li>
+            <li><a href="#cases">成功案例</a></li>
+            <li><a href="#contact">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-top:0;">重要說明</h4>
+          <ul class="footer-list">
+            <li>隱私權政策</li>
+            <li>個資蒐集告知</li>
+            <li>服務條款</li>
+            <li>免責聲明</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        本網站內容僅供服務介紹與初步諮詢參考，實際申辦條件、利率、費用、期數與核准結果仍須依個別條件及審核為準。<br>
+        © 2026 富利輕鬆貸 FuLi EasyLoan. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <div class="floating-actions">
+    <a href="#contact">LINE 諮詢</a>
+    <a href="#contact">真人客服</a>
+    <a href="#calculator">立即試算</a>
+  </div>
+
+  <script>
+    function formatCurrency(num) {
+      return 'NT$ ' + Number(num).toLocaleString('zh-TW', { maximumFractionDigits: 0 });
+    }
+
+    function calculateLoan() {
+      const type = document.getElementById('loanType').value;
+      const amount = parseFloat(document.getElementById('amount').value) || 0;
+      const years = parseInt(document.getElementById('years').value) || 1;
+      const annualRate = parseFloat(document.getElementById('rate').value) || 0;
+      const months = years * 12;
+      const monthlyRate = annualRate / 100 / 12;
+
+      let monthlyPayment = 0;
+      if (monthlyRate === 0) {
+        monthlyPayment = amount / months;
+      } else {
+        monthlyPayment = amount * monthlyRate / (1 - Math.pow(1 + monthlyRate, -months));
+      }
+
+      document.getElementById('monthlyPayment').textContent = formatCurrency(Math.round(monthlyPayment));
+      document.getElementById('resultType').textContent = type;
+      document.getElementById('resultAmount').textContent = formatCurrency(amount);
+      document.getElementById('resultMonths').textContent = months.toLocaleString('zh-TW') + ' 期';
+      document.getElementById('resultRate').textContent = annualRate + '%';
+    }
+
+    calculateLoan();
+  </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
